@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کاتالوگ هوشمند</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        :root { --glass-bg: rgba(255, 255, 255, 0.15); --glass-border: rgba(255, 255, 255, 0.3); --accent: #00d4ff; }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: Tahoma; background: linear-gradient(to right, #2c5364, #203a43, #0f2027); overflow: hidden; color: white; }
+        #particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; }
+        .main-ui { position: relative; z-index: 10; display: flex; flex-direction: column; height: 100vh; }
+        
+        model-viewer { flex-grow: 1; width: 100%; height: 70vh; --poster-color: transparent; }
+        
+        .side-menu { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 15px; z-index: 100; }
+        .model-card { width: 60px; height: 60px; background: var(--glass-bg); backdrop-filter: blur(10px); border: 2px solid var(--glass-border); border-radius: 15px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .model-card:hover { transform: scale(1.1); border-color: var(--accent) !important; box-shadow: 0 0 10px var(--accent); }
+        .model-card img { width: 80%; height: 80%; object-fit: contain; }
+
+        .bottom-panel { background: var(--glass-bg); backdrop-filter: blur(15px); border-top: 1px solid var(--glass-border); padding: 20px; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; align-items: center; }
+        .material-slider { display: flex; gap: 15px; overflow-x: auto; width: 100%; padding: 10px; justify-content: center; }
+        .material-option { min-width: 50px; height: 50px; border-radius: 50%; border: 3px solid white; cursor: pointer; transition: 0.3s; flex-shrink: 0; }
+        
+        #ar-btn { position: absolute; right: 20px; top: 20px; padding: 12px 25px; background: linear-gradient(45deg, #00d4ff, #0055ff); border: none; border-radius: 50px; color: white; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(0,212,255,0.4); z-index: 100; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div class="main-ui">
+        <button id="ar-btn" onclick="document.querySelector('model-viewer').activateAR()">📐 مشاهده در محیط شما</button>
+        
+        <div class="side-menu">
+            
+            <div class="model-card" style="border-color: #00d4ff;" 
+                 data-src="-43_511x914x25mm.glb" 
+                 data-placement="wall" 
+                 data-colors="[{&quot;hex&quot;:&quot;#ffffff&quot;,&quot;rgb&quot;:&quot;[1.000, 1.000, 1.000, 1]&quot;},{&quot;hex&quot;:&quot;#05788f&quot;,&quot;rgb&quot;:&quot;[0.020, 0.471, 0.561, 1]&quot;},{&quot;hex&quot;:&quot;#00ff2a&quot;,&quot;rgb&quot;:&quot;[0.000, 1.000, 0.165, 1]&quot;},{&quot;hex&quot;:&quot;#d4ff00&quot;,&quot;rgb&quot;:&quot;[0.831, 1.000, 0.000, 1]&quot;}]" 
+                 title="دکور ۱">
+                <img src="Screenshot 2026-02-26 145740.png" alt="دکور ۱">
+            </div>
+            <div class="model-card" style="border-color: rgba(255,255,255,0.3);" 
+                 data-src="-253_403x1117x47mm.glb" 
+                 data-placement="wall" 
+                 data-colors="[{&quot;hex&quot;:&quot;#ffffff&quot;,&quot;rgb&quot;:&quot;[1.000, 1.000, 1.000, 1]&quot;},{&quot;hex&quot;:&quot;#00d4ff&quot;,&quot;rgb&quot;:&quot;[0.000, 0.831, 1.000, 1]&quot;},{&quot;hex&quot;:&quot;#00ff04&quot;,&quot;rgb&quot;:&quot;[0.000, 1.000, 0.016, 1]&quot;},{&quot;hex&quot;:&quot;#fbff00&quot;,&quot;rgb&quot;:&quot;[0.984, 1.000, 0.000, 1]&quot;}]" 
+                 title="دکور ۲">
+                <img src="Screenshot 2026-02-26 145724.png" alt="دکور ۲">
+            </div>
+            <div class="model-card" style="border-color: rgba(255,255,255,0.3);" 
+                 data-src="969568fab1b44189b10ce0a78bde15c1.glb" 
+                 data-placement="floor" 
+                 data-colors="[{&quot;hex&quot;:&quot;#ffffff&quot;,&quot;rgb&quot;:&quot;[1.000, 1.000, 1.000, 1]&quot;},{&quot;hex&quot;:&quot;#00d4ff&quot;,&quot;rgb&quot;:&quot;[0.000, 0.831, 1.000, 1]&quot;},{&quot;hex&quot;:&quot;#00ff4c&quot;,&quot;rgb&quot;:&quot;[0.000, 1.000, 0.298, 1]&quot;},{&quot;hex&quot;:&quot;#eeff00&quot;,&quot;rgb&quot;:&quot;[0.933, 1.000, 0.000, 1]&quot;}]" 
+                 title="مجسمه">
+                <img src="Screenshot 2026-02-26 145705.png" alt="مجسمه">
+            </div>
+        </div>
+
+        <model-viewer id="viewer" src="-43_511x914x25mm.glb" ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" camera-controls shadow-intensity="1" auto-rotate></model-viewer>
+        
+        <div class="bottom-panel">
+            <h3 style="margin:0 0 10px 0;">انتخاب رنگ / متریال</h3>
+            <div class="material-slider" id="color-container">
+                <div class="material-option" style="background: #ffffff;" data-color="[1.000, 1.000, 1.000, 1]"></div>
+                <div class="material-option" style="background: #05788f;" data-color="[0.020, 0.471, 0.561, 1]"></div>
+                <div class="material-option" style="background: #00ff2a;" data-color="[0.000, 1.000, 0.165, 1]"></div>
+                <div class="material-option" style="background: #d4ff00;" data-color="[0.831, 1.000, 0.000, 1]"></div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
